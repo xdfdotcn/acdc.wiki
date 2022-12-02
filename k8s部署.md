@@ -461,16 +461,8 @@ DEFAULT: 两个审批节点,需要源端负责人审批,和DBA进行审批,审�
 | SPRING_MAIL_PASSWORD | 系统邮件服务密码 | string |
 | ACDC_MAIL_FROMEMAILADDRESS | 系统邮箱地址, 用于发送审批邮件 | string |
 | ACDC_MAIL_CCEMAILADDRESS | 发送邮件,默认的抄送人 | string |
-| ACDC_APPROVAL_BASEURL | {HOST}connection/connectionRequisition/{connectionRequisitionId}/approval
-1. 只需要替换掉${HOST}内容
-2. HOST: **acdc-ui**的服务地址
-3. 申请链路,触发邮件审批,邮件模板中嵌入的系统访问链接
- | string |
-| ACDC_RUNTIME_HOST_RANGES | 
-1. 关系型数据库的**授权ip通配符**配置,acdc在录入关系型数据库实例时候预先进行权限校验,比如: binlog相关权限,查询相关权限等,如果开通的权限不足,会导致数据录入失败,防止后续链路启动失败
-2. 判断这些ip段是否给acdc系统授权了必要权限
-3. 这些ip段对应acdc系统部署的物理机ip段
- | list |
+| ACDC_APPROVAL_BASEURL | {HOST}connection/connectionRequisition/{connectionRequisitionId}/approval 1.只需要替换掉${HOST}内容 2. HOST: **acdc-ui**的服务地址 3. 申请链路,触发邮件审批,邮件模板中嵌入的系统访问链接'| string |
+| ACDC_RUNTIME_HOST_RANGES | 1. 关系型数据库的**授权ip通配符**配置,acdc在录入关系型数据库实例时候预先进行权限校验,比如: binlog相关权限,查询相关权限等,如果开通的权限不足,会导致数据录入失败,防止后续链路启动失败 2. 判断这些ip段是否给acdc系统授权了必要权限 3. 这些ip段对应acdc系统部署的物理机ip段| list|
 | ACDC_RUNTIME_HOST_IPS | 关系型数据库的**授权ip列表**配置 | list |
 | ACDC_HIVE_JDBC_URL | hive 元数据库 mysql jdbc 地址 | string |
 | ACDC_HIVE_JDBC_USER | hive 元数据库 mysql 用户名 | string |
