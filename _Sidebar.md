@@ -9,7 +9,7 @@
 # 使用文档
 
 ## 管理后台操作
--  [元数据管理](https://github.com/xdfdotcn/acdc/wiki/%E5%85%83%E6%95%B0%E6%8D%AE%E7%BB%B4%E6%8A%A4)
+-  [元数据管理](https://github.com/xdfdotcn/acdc/wiki/%E5%85%83%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86)
 -  [权限控制](https://github.com/xdfdotcn/acdc/wiki/%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6)
 -  [链路申请](https://github.com/xdfdotcn/acdc/wiki/%E9%93%BE%E8%B7%AF%E7%94%B3%E8%AF%B7)
 -  [链路审批](https://github.com/xdfdotcn/acdc/wiki/%E9%93%BE%E8%B7%AF%E5%AE%A1%E6%89%B9)
