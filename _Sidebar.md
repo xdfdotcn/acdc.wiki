@@ -4,7 +4,7 @@
 
 # 部署文档
 
-- k8s 部署
+- [k8s 部署](https://github.com/xdfdotcn/acdc/wiki/k8s%E9%83%A8%E7%BD%B2)
 
 # 使用文档
 
