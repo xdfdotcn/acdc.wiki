@@ -1,6 +1,6 @@
 ## 环境准备
 - kafka 集群
-- tidb kafka 集群 (如果需要使用TIDB source)
+- ticdc kafka 集群 (如果需要使用 tidb source)
 - mysql 数据库 (ACDC 管理后台依赖)
 
 ## 部署顺序
@@ -10,12 +10,8 @@
 - acdc-api
 - acdc-controller
 - acdc-ui
-## 可选部署
-acdc-connect-source-tidb
-acdc-connect-sink-hive
-acdc-connect-sink-kafka
-## 
-应用部署
+
+## 应用部署
 ### acdc-schema-registry 
 **deployment**
 
