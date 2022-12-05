@@ -453,11 +453,7 @@ spec:
 | ACDC_UI_CONFIG_GRAFANA_URL_TIDBSOURCECONNECTOR | 链路管理页面, tidb source connector grafana监控地址 | string |
 | ACDC_UI_CONFIG_GRAFANA_URL_MYSQLSOURCECONNECTOR | 链路管理页面, mysql source connector grafana监控地址 | string |
 | ACDC_UI_CONFIG_GRAFANA_URL_CONNECTORS | connector grafana 监控地址(系统维度) | string |
-| ACDC_APPROVAL_POLICY | 审批策略,[SKIP_ALL,DEFAULT]
-SKIP_ALL: 无审批节点,链路申请完可以直接启动链路
-DEFAULT: 两个审批节点,需要源端负责人审批,和DBA进行审批,审批通过之后才可以启动链路
-具体请参考[链路审批](https://github.com/xdfdotcn/acdc/wiki/%E9%93%BE%E8%B7%AF%E5%AE%A1%E6%89%B9)
- | string |
+| ACDC_APPROVAL_POLICY | 审批策略,[SKIP_ALL,DEFAULT] SKIP_ALL: 无审批节点,链路申请完可以直接启动链路, DEFAULT: 两个审批节点,需要源端负责人审批,和DBA进行审批,审批通过之后才可以启动链路,具体请参考[链路审批](https://github.com/xdfdotcn/acdc/wiki/%E9%93%BE%E8%B7%AF%E5%AE%A1%E6%89%B9)|string |
 | SPRING_MAIL_HOST | 系统邮件服务地址 | string |
 | SPRING_MAIL_PORT | 系统邮件服务端口 | int |
 | SPRING_MAIL_USERNAME | 系统邮件服务用户 | string |
