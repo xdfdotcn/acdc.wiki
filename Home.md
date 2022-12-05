@@ -8,10 +8,16 @@
 ## docker&docker-compose安装
 [Docker及Docker Compose 安装](https://github.com/xdfdotcn/acdc/wiki/Docker%E5%8F%8ADocker-Compose-%E5%AE%89%E8%A3%85)
 ## 本地部署
-### 部署包下载
-{TODO} curl xxx
-### 解压部署包,并进入目录执行脚本
+
+### 下载源码
+
 ```
+git clone https://github.com/xdfdotcn/acdc.git
+```
+
+### 进入部署目录执行脚本
+```
+cd acdc/deployment/quick-start
 sh start.sh
 ```
 ![image.png](https://cdn.nlark.com/yuque/0/2022/png/21604005/1669871207897-bbf7b474-a539-4c65-83ae-9caa92d97975.png#averageHue=%231b1c1e&clientId=u9c8d3cba-a326-4&crop=0&crop=0&crop=1&crop=1&from=paste&height=601&id=u26f88610&margin=%5Bobject%20Object%5D&name=image.png&originHeight=1202&originWidth=2874&originalType=binary&ratio=1&rotation=0&showTitle=false&size=520846&status=done&style=none&taskId=ua876f896-3ddd-42cf-9059-6474f71f2f6&title=&width=1437)
