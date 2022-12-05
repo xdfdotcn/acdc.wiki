@@ -1,4 +1,4 @@
-# [快速开始](https://github.com/xdfdotcn/acdc/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
+# [快速开始](https://github.com/xdfdotcn/acdc/wiki)
 
 # [产品文档](https://github.com/xdfdotcn/acdc/wiki/%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3)
 
@@ -21,9 +21,5 @@
 -  [connect 集群管理工具](https://github.com/xdfdotcn/acdc/wiki/connect-%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7)
 -  [kafka 集群管理工具](https://github.com/xdfdotcn/acdc/wiki/kafka-%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7)
 -  [hive 管理工具](https://github.com/xdfdotcn/acdc/wiki/hive-%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7)
-
-
-
-
 
 
