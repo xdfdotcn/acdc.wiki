@@ -4,12 +4,12 @@
 - mysql 数据库 (ACDC 管理后台依赖)
 
 ## 部署顺序
-acdc-schema-registry
-acdc-schema-registry-ui
-acdc-connect
-acdc-api
-acdc-controller
-acdc-ui
+- acdc-schema-registry
+- acdc-schema-registry-ui
+- acdc-connect
+- acdc-api
+- acdc-controller
+- acdc-ui
 ## 可选部署
 acdc-connect-source-tidb
 acdc-connect-sink-hive
@@ -73,9 +73,9 @@ spec:
 
 ```
 
-- **SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS:** kafka集群地址
-- **admin**:  kafka集群 admin 账号
-- **admin_password**: kafka集群 admin 账号密码
+- **SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS** kafka集群地址
+- **admin**  kafka集群 admin 账号
+- **admin_password** kafka集群 admin 账号密码
 ### acdc-schema-registry-ui
 **deployment**
 ```
@@ -95,7 +95,7 @@ spec:
     metadata:
       labels:
         k8s-app: acdc-schema-registry-ui
-        app.kubernetes.io/component: acdc-schema-registry
+        app.kubernetes.io/component: acdc-schema-registry-ui
         app.kubernetes.io/name: acdc-schema-registry-ui
         app.kubernetes.io/part-of: acdc
     spec:
@@ -117,11 +117,13 @@ spec:
 
 ```
 
-- **SCHEMAREGISTRY_URL **之前部署好的acdc-schema-registry服务地址
+- **SCHEMAREGISTRY_URL** 之前部署好的acdc-schema-registry服务地址
+
 ### connect集群部署
  建议不同类型的 connector 服务, 单独部署一套connect集群, 建议如下命名规则
 
 - acdc-connect-source-mysql
+- acdc-connect-source-tidb
 - acdc-connect-sink-jdbc
 - acdc-connect-sink-hive
 - acdc-connect-sink-kafka
@@ -154,7 +156,7 @@ spec:
     spec:
       containers:
         - name: acdc-connect-source-mysql
-          image: TODO
+          image: xdfdotcn/acdc-connect:1.9.5.Final-1.0.0-Alpha-SNAPSHOT-20221201094119
           env:
             - name: BOOTSTRAP_SERVERS
               value: kafka:9093
@@ -218,9 +220,10 @@ spec:
 
 ```
 
-- **BOOTSTRAP_SERVERS ** kafka集群地址
-- **admin**:  kafka集群 admin 账号
-- **admin_password**: kafka集群 admin 账号密码
+- **BOOTSTRAP_SERVERS** kafka集群地址
+- **admin**  kafka集群 admin 账号
+- **admin_password** kafka集群 admin 账号密码
+
 ### acdc-api
 **deployment**
 ```
@@ -240,13 +243,13 @@ spec:
       labels:
         app: acdc-api
         name: acdc-api
-        app.kubernetes.io/component: acdc
+        app.kubernetes.io/component: acdc-devops
         app.kubernetes.io/name: acdc-api
         app.kubernetes.io/part-of: acdc
     spec:
       containers:
         - name: acdc-api
-          image: TODO
+          image: xdfdotcn/acdc-devops-backend-api:1.0.0-Alpha-SNAPSHOT
           ports:
             - name: http
               containerPort: 8080
@@ -307,9 +310,10 @@ spec:
 ```
   ACDC 元数据管理使用的是mysql数据库,所以需要指定的自己mysql数据库地址
 
-- SPRING_DATASOURCE_URL : mysql数据库jdbc链接
+- SPRING_DATASOURCE_URL mysql数据库jdbc链接
 - SPRING_DATASOURCE_USERNAME  mysql数据库用户名
 - SPRING_DATASOURCE_PASSWORD mysql数据库密码
+
 ### acdc-controller
 ```
 apiVersion: apps/v1
@@ -328,13 +332,13 @@ spec:
       labels:
         app: acdc-controller
         name: acdc-scheduler
-        app.kubernetes.io/component: acdc
+        app.kubernetes.io/component: acdc-devops
         app.kubernetes.io/name: acdc-controller
         app.kubernetes.io/part-of: acdc
     spec:
       containers:
-        - name: acdc-scheduler
-          image: TODO
+        - name: acdc-controller
+          image: xdfdotcn/acdc-devops-backend-controller:1.0.0-Alpha-SNAPSHOT
           ports:
             - name: http
               containerPort: 8080
@@ -381,11 +385,13 @@ spec:
             failureThreshold: 3
 
 ```
-    数据库地址与 acdc-api中的数据库链接地址保持一致
+
+数据库地址与 acdc-api中的数据库链接地址保持一致
 
 - SPRING_DATASOURCE_URL : mysql数据库jdbc链接
 - SPRING_DATASOURCE_USERNAME  mysql数据库用户名
 - SPRING_DATASOURCE_PASSWORD mysql数据库密码
+
 ### acdc-ui
 **deployment**
 ```
@@ -405,13 +411,13 @@ spec:
       labels:
         app: acdc-ui
         name: acdc-ui
-        app.kubernetes.io/component: acdc
+        app.kubernetes.io/component: acdc-devops
         app.kubernetes.io/name: acdc-ui
         app.kubernetes.io/part-of: acdc
     spec:
       containers:
         - name: acdc-ui
-          image: TODO
+          image: xdfdotcn/acdc-devops-ui:1.0.0-Alpha-SNAPSHOT
           ports:
             - name: http
               containerPort: 80
@@ -419,9 +425,9 @@ spec:
           env:
             - name: TZ
               value: Asia/Shanghai
-        	  - name: NGINX_LISTEN_PORT
+        	  - name: LISTEN_PORT
   	          value: 80
-          	- name: NGINX_PROXY_PATH
+          	- name: ACDC_API_URL
               value: http://api:9602
           resources:
             limits:
@@ -434,8 +440,9 @@ spec:
 ```
   
 
-- NGINX_LISTEN_PORT 监听的端口
-- NGINX_PROXY_PATH 以上部署的acdc-api的服务地址
+- LISTEN_PORT 监听的端口
+- ACDC_API_URL 以上部署的acdc-api的服务地址
+
 ## 支持的配置项
 ### acdc-api
 | 配置项 | 配置项说明 | 配置类型 |
@@ -453,7 +460,7 @@ spec:
 | ACDC_APPROVAL_POLICY | 审批策略,[SKIP_ALL,DEFAULT]
 SKIP_ALL: 无审批节点,链路申请完可以直接启动链路
 DEFAULT: 两个审批节点,需要源端负责人审批,和DBA进行审批,审批通过之后才可以启动链路
-具体请参考[链路审批](https://www.baidu.com)章节
+具体请参考[链路审批](https://github.com/xdfdotcn/acdc/wiki/%E9%93%BE%E8%B7%AF%E5%AE%A1%E6%89%B9)
  | string |
 | SPRING_MAIL_HOST | 系统邮件服务地址 | string |
 | SPRING_MAIL_PORT | 系统邮件服务端口 | int |
@@ -480,6 +487,6 @@ DEFAULT: 两个审批节点,需要源端负责人审批,和DBA进行审批,审�
 ### acdc-ui
 | 配置项 | 配置项说明 | 配置类型 |
 | --- | --- | --- |
-| NGINX_LISTEN_PORT | 监听的端口 | string |
-| NGINX_PROXY_PATH | acdc-api的服务地址 | string |
+| LISTEN_PORT | 监听的端口 | string |
+| ACDC_API_URL | acdc-api的服务地址 | string |
 
