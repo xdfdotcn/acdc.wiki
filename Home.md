@@ -81,10 +81,10 @@ CREATE TABLE `sink_message` (
 ![image.png](https://cdn.nlark.com/yuque/0/2022/png/21604005/1669873042959-7b9ddcdb-3b09-409e-aa2a-9e4cefe6c788.png#averageHue=%23191919&clientId=u1729f0b4-ab29-4&crop=0&crop=0&crop=1&crop=1&from=paste&height=497&id=u9a324975&margin=%5Bobject%20Object%5D&name=image.png&originHeight=994&originWidth=2872&originalType=binary&ratio=1&rotation=0&showTitle=false&size=205667&status=done&style=none&taskId=u2cdf3a7a-83b0-48ad-b8c3-e0a399ae6d1&title=&width=1436)
 ![image.png](https://cdn.nlark.com/yuque/0/2022/png/21604005/1669873086970-224662fe-e0dd-4786-bdd8-bb39deab26b6.png#averageHue=%231a1a1a&clientId=u1729f0b4-ab29-4&crop=0&crop=0&crop=1&crop=1&from=paste&height=485&id=ufd190df6&margin=%5Bobject%20Object%5D&name=image.png&originHeight=970&originWidth=2850&originalType=binary&ratio=1&rotation=0&showTitle=false&size=170472&status=done&style=none&taskId=u0ef0b80b-0f88-4238-92ff-2b30bf57a25&title=&width=1425)
 
-### **创建目标端元数据 **
+### **创建目标端元数据**
 
 - 项目
-- 数据库集群
+- 数据库集群 **注意**: **集群名只能为英文**
 - 数据库实例
 
 ![image.png](https://cdn.nlark.com/yuque/0/2022/png/21604005/1669873156928-83943e16-2754-4de9-87fc-f617f4ba4e95.png#averageHue=%230d0d0d&clientId=u1729f0b4-ab29-4&crop=0&crop=0&crop=1&crop=1&from=paste&height=580&id=KtG1U&margin=%5Bobject%20Object%5D&name=image.png&originHeight=1160&originWidth=2864&originalType=binary&ratio=1&rotation=0&showTitle=false&size=262823&status=done&style=none&taskId=u641fde50-3e1f-4768-a961-7a776cd6bf7&title=&width=1432)
