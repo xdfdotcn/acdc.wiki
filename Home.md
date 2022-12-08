@@ -6,7 +6,7 @@
 - **docker** 20.10.5 以上版本
 - **docker-compose** v2.1.1 以上版本
 ## docker&docker-compose安装
-[Docker及Docker Compose 安装](https://github.com/xdfdotcn/acdc/wiki/Docker%E5%8F%8ADocker-Compose-%E5%AE%89%E8%A3%85)
+[Docker及Docker Compose 安装](https://github.com/xdfdotcn/acdc/wiki/Docker-%E5%8F%8A-Docker-Compose-%E5%AE%89%E8%A3%85)
 ## 本地部署
 
 ### 下载源码
