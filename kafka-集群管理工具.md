@@ -6,7 +6,7 @@
 ```
 ### 命令参数
 
-- --create 创建
+- create 创建
 - bootstrap-server kafka server地址
 - cluster-type INNER acdc所有的connector使用的kafka集群, TICDC 作为接收ticdc消息使用的kafka集群
 - security-protocol "SASL_PLAINTEXT", "PLAINTEXT"  
@@ -28,7 +28,7 @@
 ```
 ### 命令参数
 
-- --get 查询
+- get 查询
 - bootstrap-server kafka server地址
 - token 登录命令返回的token
 ### 返回结果
@@ -48,7 +48,7 @@
 
 ### 命令参数
 
-- --delete 删除
+- delete 删除
 - bootstrap-server kafka server地址
 - token 登录命令返回的token
 
