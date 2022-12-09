@@ -5,8 +5,8 @@
 ```
 ### 命令参数
 
-- --create 创建一个 connect 集群
-- --cluster-type "SOURCE_MYSQL", "SOURCE_TIDB", "SINK_MYSQL", "SINK_TIDB", "SINK_HIVE", "SINK_KAFKA"
+- create 创建一个 connect 集群
+- cluster-type "SOURCE_MYSQL", "SOURCE_TIDB", "SINK_MYSQL", "SINK_TIDB", "SINK_HIVE", "SINK_KAFKA"
 - [security-protocol] "SASL_PLAINTEXT", "PLAINTEXT"  可选参数,只有当集群类型为SOURCE_MYSQL和SOURCE_TIDB, 必须指定
 - [sasl-mechanism] "SCRAM-SHA-512", "SCRAM-SHA-256", "PLAIN" 可选参数,当security-protocol为SASL_PLAINTEXT 时候指定
 - cluster-server connect 集群地址
@@ -50,7 +50,7 @@
 ```
 ### 命令参数
 
-- --list  查询列表
+- list  查询列表
 - token 登录命令返回的token
 
 ### 返回结果
@@ -96,7 +96,7 @@
 ```
 ### 命令参数
 
-- --get  查询
+- get  查询
 - cluster-server connect 集群地址
 - token 登录命令返回的token
 ### 返回结果
